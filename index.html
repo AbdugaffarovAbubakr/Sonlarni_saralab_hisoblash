@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+  <meta name="theme-color" content="#6ee7b7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Array Transform — O'zini + Oldingi + Keyingi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="header-section">
+      <h1>Massiv elementlarini o'zgartirish</h1>
+      <button id="themeToggle" class="theme-toggle" title="Tun/Kun rejimi">
+        <svg class="sun-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/>
+        </svg>
+        <svg class="moon-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
+        </svg>
+      </button>
+    </div>
+    <p class="lead">Har bir elementni o'zi, oldingi va keyingi elementlarning yig'indisiga almashtiring. Kattaroq sonlar uchun BigInt ishlatiladi.</p>
+
+    <label for="inputNums">Sonlarni kiriting (bo'sh joy yoki vergul bilan ajrating):</label>
+    <textarea id="inputNums" placeholder="Masalan: 2 5 7 3 9" rows="3"></textarea>
+
+    <div class="controls">
+      <button id="computeBtn">Hisoblash</button>
+      <button id="clearBtn" class="secondary">Tozalash</button>
+      <button id="copyBtn" class="ghost">Natijani nusxalash</button>
+    </div>
+
+    <section class="output">
+      <h2>Natija</h2>
+      <pre id="result">—</pre>
+    </section>
+
+    <div class="guide-section">
+      <button id="guideBtn" class="guide-button">Qo'llanma</button>
+      <div id="guideContent" class="guide-content hidden">
+        <ol>
+          <li>Sonlarni kirit: faqat raqamlar, manfiy yoki ijobiy bo'lishi mumkin.</li>
+          <li>Bo'sh joy yoki vergul bilan ajratish mumkin: <code>1,2 3  40000000000000000000</code>.</li>
+          <li>Natija BigInt sifatida chiqariladi, shuning uchun juda katta sonlar ham xavfsiz.</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-info">
+            <h3>Array Transform Tool</h3>
+            <p>Made with ❤️ by <span class="author">Abubakr Abdugaffarov</span></p>
+            <p class="tech-stack">Built with HTML5, CSS3, JavaScript & BigInt</p>
+          </div>
+          
+          <div class="footer-links">
+            <a href="https://t.me/AbdugaffarovAbubakr" target="_blank" rel="noopener" class="telegram-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09-.02-.18-.04-.28-.04-.09 0-2.4 1.54-6.78 4.53-.65.45-1.24.67-1.77.66-.58-.01-1.7-.33-2.53-.6-1.03-.34-1.85-.52-1.78-1.1.03-.28.84-.56 2.29-1.05 9.12-3.94 15.18-6.56 18.16-7.86 8.66-3.8 10.46-4.46 11.63-4.47.26 0 .84.19.97.59.12.38.09 1.23-.2 2.19z"/>
+              </svg>
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            <p>&copy; 2025 Abubakr Abdugaffarov. Barcha huquqlar himoya qilingan.</p>
+            <p class="footer-disclaimer">Bu dastur ma'lumotlarni mahalliy qurilmada qayta ishlaydi va tashqi serverlarga yuborilmaydi.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Helper: parse input string into array of BigInt
+    function parseInputToBigInts(text) {
+      if (!text.trim()) return [];
+      // Split by commas or whitespace
+      const parts = text.trim().split(/[\s,]+/);
+      const arr = [];
+      for (const p of parts) {
+        // Allow + or - and digits only
+        if (!/^[+-]?\d+$/.test(p)) throw new Error(`Noto'g'ri qiymat: "${p}"`);
+        arr.push(BigInt(p));
+      }
+      return arr;
+    }
+
+    function transformArrayBigInt(bigArr) {
+      const n = bigArr.length;
+      const res = new Array(n);
+      for (let i = 0; i < n; i++) {
+        let sum = bigArr[i];
+        if (i > 0) sum += bigArr[i - 1];
+        if (i < n - 1) sum += bigArr[i + 1];
+        res[i] = sum;
+      }
+      return res;
+    }
+
+    // DOM
+    const inputEl = document.getElementById('inputNums');
+    const computeBtn = document.getElementById('computeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const resultEl = document.getElementById('result');
+    const copyBtn = document.getElementById('copyBtn');
+
+    computeBtn.addEventListener('click', () => {
+      try {
+        const bigArr = parseInputToBigInts(inputEl.value);
+        if (bigArr.length === 0) {
+          resultEl.textContent = 'Hech narsa kiritilmadi.';
+          return;
+        }
+        const out = transformArrayBigInt(bigArr);
+        // convert to string to display (BigInt -> string)
+        resultEl.textContent = out.map(x => x.toString()).join(' ');
+      } catch (err) {
+        resultEl.textContent = 'Xatolik: ' + err.message;
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      inputEl.value = '';
+      resultEl.textContent = '—';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        const text = resultEl.textContent;
+        if (!text || text === '—' || text.startsWith('Xatolik')) return;
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Nusxalandi!';
+        setTimeout(() => copyBtn.textContent = 'Natijani nusxalash', 1200);
+      } catch (e) {
+        alert('Clipboardga nusxalash mumkin emas: ' + e.message);
+      }
+    });
+
+    // Optional: allow Ctrl+Enter to compute
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') computeBtn.click();
+    });
+
+    // Guide button functionality
+    const guideBtn = document.getElementById('guideBtn');
+    const guideContent = document.getElementById('guideContent');
+    
+    guideBtn.addEventListener('click', () => {
+      guideContent.classList.toggle('hidden');
+      guideBtn.textContent = guideContent.classList.contains('hidden') ? 'Qo\'llanma' : 'Yashirish';
+    });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    // Default to dark mode
+    body.classList.add('dark-mode');
+    
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      body.classList.remove('dark-mode');
+      body.classList.add('light-mode');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      if (body.classList.contains('dark-mode')) {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
